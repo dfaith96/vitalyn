@@ -1,0 +1,1028 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Vitalyn | Vital Signs and Health Monitoring</title>
+  <style>
+    :root {
+      --ink: #f8fafc;
+      --muted: #cde7d8;
+      --line: #214333;
+      --paper: #000000;
+      --white: #ffffff;
+      --teal: #16a34a;
+      --blue: #22c55e;
+      --green: #15803d;
+      --amber: #c47a18;
+      --rose: #be3144;
+      --navy: #03140b;
+      --shadow: 0 22px 58px rgba(16, 32, 39, 0.14);
+    }
+
+    * {
+      box-sizing: border-box;
+    }
+
+    html {
+      scroll-behavior: smooth;
+    }
+
+    body {
+      margin: 0;
+      color: var(--ink);
+      background: #000000;
+      font-family: Inter, "Segoe UI", Arial, sans-serif;
+      line-height: 1.55;
+    }
+
+    a {
+      color: inherit;
+      text-decoration: none;
+    }
+
+    button,
+    input,
+    select {
+      font: inherit;
+    }
+
+    .wrap {
+      width: min(1160px, calc(100% - 32px));
+      margin: 0 auto;
+    }
+
+    .topbar {
+      background: #000000;
+      color: #d7fbf7;
+      font-size: 0.88rem;
+    }
+
+    .topbar .wrap {
+      display: flex;
+      justify-content: space-between;
+      gap: 18px;
+      padding: 8px 0;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #03140b;
+      border-bottom: 1px solid #214333;
+      backdrop-filter: blur(16px);
+    }
+
+    .nav {
+      min-height: 72px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 18px;
+    }
+
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.18rem;
+      font-weight: 950;
+    }
+
+    .logo {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: conic-gradient(from 170deg, var(--teal), var(--blue), var(--green), var(--teal));
+      border-radius: 8px;
+      box-shadow: 0 12px 24px rgba(15, 143, 140, 0.24);
+    }
+
+    .brand small {
+      display: block;
+      color: #a7f3d0;
+      font-size: 0.72rem;
+      font-weight: 800;
+    }
+
+    nav {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      color: #dcfce7;
+      font-size: 0.94rem;
+      font-weight: 850;
+    }
+
+    .btn {
+      min-height: 42px;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      border: 1px solid transparent;
+      border-radius: 8px;
+      padding: 11px 16px;
+      font-weight: 900;
+      cursor: pointer;
+      transition: transform 0.18s ease, box-shadow 0.18s ease;
+    }
+
+    .btn:hover {
+      transform: translateY(-1px);
+    }
+
+    .btn-primary {
+      color: white;
+      background: var(--teal);
+      box-shadow: 0 12px 24px rgba(15, 143, 140, 0.25);
+    }
+
+    .btn-secondary {
+      color: #f8fafc;
+      background: #082014;
+      border-color: var(--line);
+    }
+
+    .hero {
+      color: white;
+      background:
+        linear-gradient(120deg, rgba(0, 0, 0, 0.98), rgba(3, 20, 11, 0.95) 50%, rgba(21, 128, 61, 0.86)),
+        repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.08) 0 1px, transparent 1px 88px);
+      overflow: hidden;
+    }
+
+    .hero .wrap {
+      min-height: calc(100vh - 112px);
+      display: grid;
+      grid-template-columns: minmax(0, 0.95fr) minmax(360px, 0.92fr);
+      gap: 42px;
+      align-items: center;
+      padding: 68px 0 82px;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      color: #86efac;
+      font-size: 0.82rem;
+      font-weight: 950;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      margin-bottom: 15px;
+    }
+
+    h1,
+    h2,
+    h3,
+    p {
+      overflow-wrap: anywhere;
+    }
+
+    h1 {
+      margin: 0;
+      max-width: 780px;
+      font-size: clamp(2.7rem, 6.8vw, 5.7rem);
+      line-height: 0.96;
+      letter-spacing: 0;
+    }
+
+    .hero p {
+      max-width: 660px;
+      color: #dcfce7;
+      margin: 22px 0 28px;
+      font-size: clamp(1.02rem, 1.55vw, 1.2rem);
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+    }
+
+    .hero-stats {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 12px;
+      margin-top: 34px;
+      max-width: 650px;
+    }
+
+    .stat {
+      border: 1px solid rgba(255, 255, 255, 0.22);
+      border-radius: 8px;
+      padding: 14px;
+      background: rgba(255, 255, 255, 0.1);
+    }
+
+    .stat strong {
+      display: block;
+      font-size: 1.42rem;
+    }
+
+    .stat span {
+      color: #bbf7d0;
+      font-size: 0.86rem;
+      font-weight: 750;
+    }
+
+    .monitor {
+      background: #082014;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .monitor-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 12px;
+      border-bottom: 1px solid var(--line);
+      padding-bottom: 15px;
+      margin-bottom: 16px;
+    }
+
+    .monitor-head h2 {
+      margin: 0;
+      font-size: 1.08rem;
+    }
+
+    .status {
+      display: inline-flex;
+      align-items: center;
+      gap: 7px;
+      color: var(--green);
+      font-size: 0.78rem;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .status::before {
+      content: "";
+      width: 9px;
+      height: 9px;
+      border-radius: 50%;
+      background: var(--green);
+    }
+
+    .vital-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+
+    .vital-card {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #0d281a;
+    }
+
+    .vital-card span {
+      display: block;
+      color: var(--muted);
+      font-size: 0.82rem;
+      font-weight: 850;
+    }
+
+    .vital-card strong {
+      display: block;
+      margin-top: 4px;
+      font-size: 1.7rem;
+      line-height: 1;
+    }
+
+    .trend {
+      width: 100%;
+      height: auto;
+      margin-top: 16px;
+      display: block;
+    }
+
+    section {
+      padding: 82px 0;
+      background: var(--paper);
+    }
+
+    section:nth-of-type(odd) {
+      background: #03140b;
+    }
+
+    .section-head {
+      display: grid;
+      grid-template-columns: minmax(0, 0.9fr) minmax(260px, 0.55fr);
+      gap: 28px;
+      align-items: end;
+      margin-bottom: 30px;
+    }
+
+    .section-head h2,
+    .checker-section h2,
+    .cta h2 {
+      margin: 0;
+      font-size: clamp(2rem, 4vw, 3.35rem);
+      line-height: 1.04;
+      letter-spacing: 0;
+    }
+
+    .section-head p,
+    .checker-section p {
+      margin: 0;
+      color: var(--muted);
+      font-size: 1.02rem;
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, minmax(0, 1fr));
+      gap: 18px;
+    }
+
+    .card {
+      background: #082014;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: 0 12px 30px rgba(16, 32, 39, 0.06);
+    }
+
+    .card-icon {
+      width: 44px;
+      height: 44px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--teal);
+      border-radius: 8px;
+      font-weight: 950;
+      margin-bottom: 16px;
+    }
+
+    .card h3,
+    .step h3 {
+      margin: 0 0 10px;
+      font-size: 1.18rem;
+    }
+
+    .card p,
+    .step p {
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .card ul {
+      margin: 16px 0 0;
+      padding-left: 20px;
+      color: #dcfce7;
+    }
+
+    .card li + li {
+      margin-top: 7px;
+    }
+
+    .checker-section {
+      color: white;
+      background: var(--navy);
+    }
+
+    .checker-layout {
+      display: grid;
+      grid-template-columns: minmax(0, 0.78fr) minmax(340px, 1fr);
+      gap: 34px;
+      align-items: center;
+    }
+
+    .checker-section p {
+      color: #dcfce7;
+      margin-top: 18px;
+    }
+
+    .checker {
+      background: #082014;
+      color: #f8fafc;
+      border-radius: 8px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .form-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 14px;
+    }
+
+    label {
+      display: grid;
+      gap: 7px;
+      color: #dcfce7;
+      font-size: 0.88rem;
+      font-weight: 850;
+    }
+
+    input,
+    select {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 10px 12px;
+      color: #f8fafc;
+      background: #0d281a;
+      outline: none;
+    }
+
+    input:focus,
+    select:focus {
+      border-color: var(--teal);
+      box-shadow: 0 0 0 3px rgba(15, 143, 140, 0.14);
+    }
+
+    .result {
+      margin-top: 16px;
+      border: 1px solid #a7f3d0;
+      border-radius: 8px;
+      padding: 14px;
+      color: #dcfce7;
+      background: #0d281a;
+    }
+
+    .result strong {
+      display: block;
+      margin-bottom: 5px;
+      color: #ffffff;
+    }
+
+    .workflow {
+      display: grid;
+      grid-template-columns: repeat(4, minmax(0, 1fr));
+      gap: 16px;
+    }
+
+    .step {
+      border-top: 4px solid var(--teal);
+      background: #082014;
+      border-radius: 8px;
+      padding: 20px;
+      box-shadow: 0 12px 26px rgba(16, 32, 39, 0.06);
+    }
+
+    .step b {
+      display: block;
+      color: var(--teal);
+      margin-bottom: 18px;
+      font-size: 0.9rem;
+    }
+
+    .care-layout {
+      display: grid;
+      grid-template-columns: 0.95fr 1.05fr;
+      gap: 18px;
+      align-items: stretch;
+    }
+
+    .panel {
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 22px;
+      background: #082014;
+    }
+
+    .patient-list {
+      display: grid;
+      gap: 12px;
+    }
+
+    .patient {
+      display: grid;
+      grid-template-columns: auto 1fr auto;
+      align-items: center;
+      gap: 12px;
+      border: 1px solid var(--line);
+      border-radius: 8px;
+      padding: 14px;
+      background: #082014;
+    }
+
+    .avatar {
+      width: 42px;
+      height: 42px;
+      display: grid;
+      place-items: center;
+      color: white;
+      background: var(--teal);
+      border-radius: 8px;
+      font-weight: 950;
+    }
+
+    .badge {
+      display: inline-flex;
+      align-items: center;
+      min-height: 28px;
+      border-radius: 8px;
+      padding: 4px 9px;
+      color: #064e3b;
+      background: #d1fae5;
+      font-size: 0.78rem;
+      font-weight: 950;
+      white-space: nowrap;
+    }
+
+    .bar {
+      height: 12px;
+      overflow: hidden;
+      border-radius: 999px;
+      background: #214333;
+      margin: 10px 0 18px;
+    }
+
+    .bar span {
+      display: block;
+      height: 100%;
+      border-radius: inherit;
+      background: linear-gradient(90deg, var(--teal), var(--green));
+    }
+
+    .cta {
+      color: white;
+      background: linear-gradient(135deg, #000000, #14532d);
+    }
+
+    .cta-box {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 28px;
+    }
+
+    .cta p {
+      max-width: 700px;
+      color: #dcfce7;
+      margin: 16px 0 0;
+    }
+
+    footer {
+      color: #dcfce7;
+      background: #000000;
+      padding: 44px 0;
+    }
+
+    .footer-grid {
+      display: grid;
+      grid-template-columns: 1.4fr repeat(3, 1fr);
+      gap: 26px;
+    }
+
+    footer h3,
+    footer h4 {
+      margin: 0 0 12px;
+      color: white;
+    }
+
+    footer p,
+    footer a,
+    footer span {
+      color: #b7d9d6;
+    }
+
+    .footer-links {
+      display: grid;
+      gap: 8px;
+    }
+
+    .copyright {
+      grid-column: 1 / -1;
+      padding-top: 22px;
+      border-top: 1px solid rgba(255, 255, 255, 0.12);
+      color: #9fbebc;
+      font-size: 0.9rem;
+    }
+
+    @media (max-width: 900px) {
+      nav {
+        display: none;
+      }
+
+      .topbar .wrap,
+      .hero .wrap,
+      .section-head,
+      .checker-layout,
+      .care-layout,
+      .cta-box,
+      .footer-grid {
+        grid-template-columns: 1fr;
+      }
+
+      .hero .wrap {
+        min-height: auto;
+        padding: 56px 0 64px;
+      }
+
+      .grid,
+      .workflow {
+        grid-template-columns: repeat(2, minmax(0, 1fr));
+      }
+    }
+
+    @media (max-width: 620px) {
+      .topbar .wrap,
+      .hero-stats,
+      .grid,
+      .workflow,
+      .form-grid,
+      .vital-grid {
+        grid-template-columns: 1fr;
+      }
+
+      h1 {
+        font-size: 2.65rem;
+      }
+
+      .monitor,
+      .checker,
+      .card,
+      .panel {
+        padding: 18px;
+      }
+
+      .patient {
+        grid-template-columns: auto 1fr;
+      }
+
+      .patient .badge {
+        grid-column: 1 / -1;
+        justify-self: start;
+      }
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div class="wrap">
+      <span>Vital signs and health monitoring for care teams</span>
+      <span>Track vitals. Detect changes. Support faster follow-up.</span>
+    </div>
+  </div>
+
+  <header>
+    <div class="wrap nav">
+      <a class="brand" href="#top" aria-label="Vitalyn home">
+        <span class="logo">V</span>
+        <span>Vitalyn <small>Health Monitoring Platform</small></span>
+      </a>
+      <nav aria-label="Primary navigation">
+        <a href="#features">Features</a>
+        <a href="#checker">Vitals Checker</a>
+        <a href="#care">Care Teams</a>
+        <a href="#workflow">Workflow</a>
+        <a class="btn btn-primary" href="#contact">Request Demo</a>
+      </nav>
+    </div>
+  </header>
+
+  <main id="top">
+    <section class="hero">
+      <div class="wrap">
+        <div>
+          <span class="eyebrow">Vital Signs and Health Monitoring</span>
+          <h1>Monitor patient vitals with clarity and speed.</h1>
+          <p>Vitalyn helps clinics, caregivers, and health teams track blood pressure, heart rate, oxygen saturation, temperature, and wellness signals in one simple monitoring workspace.</p>
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="#checker">Check Vital Signs</a>
+            <a class="btn btn-secondary" href="#features">Explore Features</a>
+          </div>
+          <div class="hero-stats" aria-label="Vitalyn platform highlights">
+            <div class="stat">
+              <strong>24/7</strong>
+              <span>monitoring view</span>
+            </div>
+            <div class="stat">
+              <strong>5</strong>
+              <span>core vitals</span>
+            </div>
+            <div class="stat">
+              <strong>Fast</strong>
+              <span>alert review</span>
+            </div>
+          </div>
+        </div>
+
+        <aside class="monitor" aria-label="Vitalyn monitoring dashboard preview">
+          <div class="monitor-head">
+            <h2>Live Vitals Dashboard</h2>
+            <span class="status">Stable</span>
+          </div>
+          <div class="vital-grid">
+            <div class="vital-card">
+              <span>Heart Rate</span>
+              <strong>78 bpm</strong>
+            </div>
+            <div class="vital-card">
+              <span>Oxygen</span>
+              <strong>97%</strong>
+            </div>
+            <div class="vital-card">
+              <span>Blood Pressure</span>
+              <strong>122/78</strong>
+            </div>
+            <div class="vital-card">
+              <span>Temperature</span>
+              <strong>98.4°F</strong>
+            </div>
+          </div>
+          <svg class="trend" viewBox="0 0 560 210" role="img" aria-label="Vital signs trend chart">
+            <rect width="560" height="210" rx="12" fill="#f8fffe"></rect>
+            <line x1="52" y1="164" x2="510" y2="164" stroke="#cbd5d8" stroke-width="2"></line>
+            <line x1="52" y1="48" x2="52" y2="164" stroke="#cbd5d8" stroke-width="2"></line>
+            <path d="M62 132 C120 106, 160 122, 214 88 S322 76, 374 92 S452 72, 498 58" fill="none" stroke="#0f8f8c" stroke-width="8" stroke-linecap="round"></path>
+            <path d="M64 150 C132 144, 176 130, 238 138 S342 112, 398 120 S456 112, 500 102" fill="none" stroke="#158052" stroke-width="8" stroke-linecap="round"></path>
+            <circle cx="214" cy="88" r="10" fill="#0f8f8c"></circle>
+            <circle cx="374" cy="92" r="10" fill="#0f8f8c"></circle>
+            <circle cx="398" cy="120" r="10" fill="#158052"></circle>
+            <text x="66" y="35" fill="#102027" font-family="Segoe UI, Arial, sans-serif" font-size="18" font-weight="800">Vitals trend</text>
+            <text x="66" y="190" fill="#60747d" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">morning</text>
+            <text x="420" y="190" fill="#60747d" font-family="Segoe UI, Arial, sans-serif" font-size="14" font-weight="700">evening</text>
+          </svg>
+        </aside>
+      </div>
+    </section>
+
+    <section id="features">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" style="color: var(--teal);">Platform Features</span>
+            <h2>Health monitoring tools for daily care and faster response.</h2>
+          </div>
+          <p>Vitalyn organizes vital signs, trends, alerts, and care notes so teams can see what changed and what needs attention.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon">H</div>
+            <h3>Heart and Oxygen Tracking</h3>
+            <p>Monitor heart rate, oxygen saturation, and respiratory concerns with clear status labels and history.</p>
+            <ul>
+              <li>Heart rate trend view</li>
+              <li>Oxygen saturation alerts</li>
+              <li>Daily wellness notes</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon" style="background: var(--blue);">B</div>
+            <h3>Blood Pressure Logs</h3>
+            <p>Track systolic and diastolic readings, flag elevated values, and support follow-up conversations.</p>
+            <ul>
+              <li>Morning and evening readings</li>
+              <li>Medication response notes</li>
+              <li>Care-team sharing</li>
+            </ul>
+          </article>
+          <article class="card">
+            <div class="card-icon" style="background: var(--green);">A</div>
+            <h3>Alerts and Care Notes</h3>
+            <p>Turn changes in vitals into simple alerts, review tasks, and care notes for clinics or caregivers.</p>
+            <ul>
+              <li>Priority status labels</li>
+              <li>Care follow-up reminders</li>
+              <li>Patient timeline notes</li>
+            </ul>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="checker-section" id="checker">
+      <div class="wrap checker-layout">
+        <div>
+          <span class="eyebrow">Vitals Checker</span>
+          <h2>Review vital signs in a simple status panel.</h2>
+          <p>Enter sample readings and Vitalyn gives a basic status message for monitoring support. This tool is informational only and does not provide medical diagnosis or emergency advice.</p>
+        </div>
+
+        <div class="checker">
+          <div class="form-grid">
+            <label>
+              Heart Rate
+              <input id="heartRate" type="number" min="0" value="78" />
+            </label>
+            <label>
+              Oxygen %
+              <input id="oxygen" type="number" min="0" max="100" value="97" />
+            </label>
+            <label>
+              Systolic BP
+              <input id="systolic" type="number" min="0" value="122" />
+            </label>
+            <label>
+              Temperature °F
+              <input id="temperature" type="number" min="0" step="0.1" value="98.4" />
+            </label>
+          </div>
+          <button class="btn btn-primary" id="checkBtn" style="margin-top: 16px;">Review Vitals</button>
+          <div class="result" id="vitalResult">
+            <strong>Vitals checker ready</strong>
+            Enter readings to see a basic monitoring status.
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="care">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" style="color: var(--teal);">Care Team Dashboard</span>
+            <h2>Spot changes and coordinate follow-up.</h2>
+          </div>
+          <p>Vitalyn helps clinics, remote care teams, and families organize patient monitoring around readable signals.</p>
+        </div>
+
+        <div class="care-layout">
+          <div class="panel">
+            <h3>Monitoring Summary</h3>
+            <p style="color: var(--muted); margin-top: 0;">Current review signals across a sample patient group.</p>
+            <strong>Stable readings</strong>
+            <div class="bar"><span style="width: 76%;"></span></div>
+            <strong>Needs follow-up</strong>
+            <div class="bar"><span style="width: 36%; background: var(--amber);"></span></div>
+            <strong>Care notes completed</strong>
+            <div class="bar"><span style="width: 68%;"></span></div>
+            <strong>Device sync health</strong>
+            <div class="bar"><span style="width: 84%;"></span></div>
+          </div>
+
+          <div class="patient-list">
+            <article class="patient">
+              <div class="avatar">M</div>
+              <div>
+                <strong>Mary A.</strong>
+                <p style="margin: 2px 0 0; color: var(--muted);">BP stable, oxygen normal, daily check-in complete.</p>
+              </div>
+              <span class="badge">Stable</span>
+            </article>
+            <article class="patient">
+              <div class="avatar" style="background: var(--amber);">J</div>
+              <div>
+                <strong>John K.</strong>
+                <p style="margin: 2px 0 0; color: var(--muted);">Elevated blood pressure trend. Follow-up recommended.</p>
+              </div>
+              <span class="badge" style="background: #fef3c7; color: #78350f;">Review</span>
+            </article>
+            <article class="patient">
+              <div class="avatar" style="background: var(--rose);">S</div>
+              <div>
+                <strong>Sofia N.</strong>
+                <p style="margin: 2px 0 0; color: var(--muted);">Temperature increase and lower oxygen reading flagged.</p>
+              </div>
+              <span class="badge" style="background: #fee2e2; color: #7f1d1d;">Alert</span>
+            </article>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="workflow">
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" style="color: var(--teal);">Monitoring Workflow</span>
+            <h2>From reading capture to care action.</h2>
+          </div>
+          <p>Vitalyn supports everyday monitoring without burying teams in complex screens.</p>
+        </div>
+
+        <div class="workflow">
+          <article class="step">
+            <b>01</b>
+            <h3>Capture</h3>
+            <p>Record vitals manually or organize readings from connected health devices.</p>
+          </article>
+          <article class="step">
+            <b>02</b>
+            <h3>Review</h3>
+            <p>See blood pressure, pulse, oxygen, temperature, symptoms, and notes together.</p>
+          </article>
+          <article class="step">
+            <b>03</b>
+            <h3>Alert</h3>
+            <p>Flag readings that need follow-up, escalation, or additional observation.</p>
+          </article>
+          <article class="step">
+            <b>04</b>
+            <h3>Coordinate</h3>
+            <p>Share care notes, assign follow-up tasks, and keep the patient timeline clear.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <div class="wrap">
+        <div class="section-head">
+          <div>
+            <span class="eyebrow" style="color: var(--teal);">Who Uses Vitalyn</span>
+            <h2>Built for practical health monitoring settings.</h2>
+          </div>
+          <p>Vitalyn can support clinics, home care providers, wellness programs, remote patient monitoring, and family caregivers.</p>
+        </div>
+
+        <div class="grid">
+          <article class="card">
+            <div class="card-icon">C</div>
+            <h3>Clinics</h3>
+            <p>Review patient readings before appointments and spot concerning trends earlier.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" style="background: var(--blue);">R</div>
+            <h3>Remote Care Teams</h3>
+            <p>Track vitals between visits and coordinate follow-up based on changing readings.</p>
+          </article>
+          <article class="card">
+            <div class="card-icon" style="background: var(--green);">F</div>
+            <h3>Families and Caregivers</h3>
+            <p>Keep daily health observations organized and easier to share with professionals.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <section class="cta" id="contact">
+      <div class="wrap cta-box">
+        <div>
+          <h2>Make vital signs easier to monitor and act on.</h2>
+          <p>Use Vitalyn to organize readings, spot changes, and support better care coordination.</p>
+        </div>
+        <a class="btn btn-primary" href="mailto:hello@vitalyn.space">Contact Vitalyn</a>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap footer-grid">
+      <div>
+        <h3>Vitalyn</h3>
+        <p>Vital signs and health monitoring platform for clinics, caregivers, and care teams.</p>
+      </div>
+      <div>
+        <h4>Platform</h4>
+        <div class="footer-links">
+          <a href="#features">Features</a>
+          <a href="#checker">Vitals Checker</a>
+          <a href="#care">Care Teams</a>
+        </div>
+      </div>
+      <div>
+        <h4>Vitals</h4>
+        <div class="footer-links">
+          <a href="#features">Blood Pressure</a>
+          <a href="#features">Heart Rate</a>
+          <a href="#features">Oxygen</a>
+        </div>
+      </div>
+      <div>
+        <h4>Contact</h4>
+        <div class="footer-links">
+          <a href="mailto:hello@vitalyn.space">hello@vitalyn.space</a>
+          <a href="privacy.html">Privacy Policy</a>
+          <a href="terms.html">Terms and Conditions</a>
+          <span>Health monitoring support platform</span>
+        </div>
+      </div>
+      <div class="copyright">&copy; 2026 Vitalyn. All rights reserved.</div>
+    </div>
+  </footer>
+
+  <script>
+    const checkBtn = document.getElementById("checkBtn");
+    const vitalResult = document.getElementById("vitalResult");
+
+    checkBtn.addEventListener("click", () => {
+      const heartRate = Math.max(Number(document.getElementById("heartRate").value) || 0, 0);
+      const oxygen = Math.max(Number(document.getElementById("oxygen").value) || 0, 0);
+      const systolic = Math.max(Number(document.getElementById("systolic").value) || 0, 0);
+      const temperature = Math.max(Number(document.getElementById("temperature").value) || 0, 0);
+      const flags = [];
+
+      if (heartRate < 50 || heartRate > 110) flags.push("heart rate");
+      if (oxygen < 94) flags.push("oxygen");
+      if (systolic >= 140 || systolic < 90) flags.push("blood pressure");
+      if (temperature >= 100.4 || temperature < 96.8) flags.push("temperature");
+
+      if (flags.length === 0) {
+        vitalResult.innerHTML = `
+          <strong>Basic status: stable range</strong>
+          These sample readings do not show an obvious monitoring flag. Continue routine observation and follow your care plan.
+        `;
+      } else {
+        vitalResult.innerHTML = `
+          <strong>Basic status: review recommended</strong>
+          Check ${flags.join(", ")}. If symptoms are severe, worsening, or urgent, contact a qualified medical professional or emergency service.
+        `;
+      }
+    });
+  </script>
+</body>
+</html>
